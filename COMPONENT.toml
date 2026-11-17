@@ -3,12 +3,12 @@ name = "SigmaOS-pacman-contrib"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "pacman-contrib component"
+description = "Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums"
 upstream = []
 
 [contract]
 provides = ["component"]
-depends_on = []
+depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Scaffold"
