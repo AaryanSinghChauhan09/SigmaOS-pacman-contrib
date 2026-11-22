@@ -4,13 +4,13 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums"
-upstream = []
+upstream = ["https://github.com/archlinux/pacman-contrib"]
 
 [contract]
-provides = ["component"]
+provides = ["pacsearch", "pactree", "paccache", "pkgdb-parse"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 17 tests pass (search, dep tree, cache policy, parsers)"
 next_milestone = "Hardware and runtime integration"

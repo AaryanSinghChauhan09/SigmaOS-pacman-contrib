@@ -8,3 +8,9 @@ description = "SigmaOS pacman-contrib component"
 [lib]
 name = "pacman_contrib"
 path = "src/lib.rs"
+
+[dependencies]
+thiserror = "1"
+
+[dev-dependencies]
+tempfile = "3"
