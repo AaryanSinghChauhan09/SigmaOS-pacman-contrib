@@ -1,15 +1,28 @@
-kind = "script"
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-pacman-contrib"
+kind = "package_manager"
 version = "0.1.0"
 format = "bash"
-id = "pacman-contrib"
+id = "sigmaos-pacman-contrib"
 license = "GPL-3.0-or-later"
-description = "pacman-contrib component for SigmaOS"
+description = "pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 
 [contract]
-provides = ["pacman-contrib"]
-depends_on = []
+provides = ["package_manager"]
+depends_on = ["sigmaos-pacman"]
 
 [maturity]
-status = "experimental"
-test_evidence = "manual"
-next_milestone = "v0.2.0"
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Integration with sigmaos-pm dispatcher"
+
+# ---
