@@ -1,0 +1,5 @@
+# SigmaOS pacman-contrib ignores
+*.swp
+*.swo
+*~
+.DS_Store

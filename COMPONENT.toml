@@ -1,0 +1,15 @@
+kind = "script"
+version = "0.1.0"
+format = "bash"
+id = "pacman-contrib"
+license = "GPL-3.0-or-later"
+description = "pacman-contrib component for SigmaOS"
+
+[contract]
+provides = ["pacman-contrib"]
+depends_on = []
+
+[maturity]
+status = "experimental"
+test_evidence = "manual"
+next_milestone = "v0.2.0"
