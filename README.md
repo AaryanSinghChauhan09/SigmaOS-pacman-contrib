@@ -1,16 +1,26 @@
 # SigmaOS-pacman-contrib
 
-Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums
+pacman-contrib utilities for SigmaOS, inspired by Arch Linux `pacman-contrib`.
 
-- **Category:** Package Management
-- **Engine:** package_tools
-- **Language:** Rust
+## Overview
 
-## Build & Test
+`sigmaos-pacman-contrib` provides additional utilities that extend pacman's functionality. It includes tools for package analysis, database management, and file operations.
 
-```sh
-cargo build
-cargo test
+## Features
+
+- **Package analysis**: Analyze package contents and dependencies
+- **Database utilities**: Query and manage pacman databases
+- **File operations**: Extract, list, and verify package contents
+- **Integration**: Works with SigmaOS package management tools
+
+## Installation
+
+```bash
+./tools-sigmaos.sh install
 ```
 
-Part of the SigmaOS multi-repository component ecosystem.
+## Commands
+
+`sigmaos-pacman-contrib` — Pacman additional tools.
+
+- `checkupdates/upgradepkg/upgradeslowdown`

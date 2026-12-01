@@ -1,16 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
 [component]
-name = "SigmaOS-pacman-contrib"
-tier = 2
-stability = "beta"
-language = "rust"
-description = "Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums"
-upstream = ["https://github.com/archlinux/pacman-contrib"]
+name = "sigmaos-pacman-contrib"
+kind = "package_manager"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-pacman-contrib"
+license = "GPL-3.0-or-later"
+description = "pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 
 [contract]
-provides = ["pacsearch", "pactree", "paccache", "pkgdb-parse"]
-depends_on = ["SigmaOS-system"]
+provides = ["package_manager"]
+depends_on = ["sigmaos-pacman"]
 
 [maturity]
-status = "Implemented"
-test_evidence = "cargo test: 17 tests pass (search, dep tree, cache policy, parsers)"
-next_milestone = "Hardware and runtime integration"
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Integration with sigmaos-pm dispatcher"
+
+# ---
