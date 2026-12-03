@@ -43,10 +43,10 @@ pub struct PackageEntry {
 /// followed by newline-separated deps.
 pub fn parse_syncdb_desc(text: &str) -> Result<PackageEntry, crate::ContribError> {
     let mut p = PackageEntry::default();
-    let mut lines = text.lines().peekable();
+    let lines = text.lines();
     let mut field: Option<String> = None;
     let mut list_target: Option<&'static str> = None;
-    while let Some(line) = lines.next() {
+    for line in lines {
         let t = line.trim();
         if t.starts_with('%') && t.ends_with('%') {
             field = Some(t[1..t.len() - 1].to_string());
@@ -64,27 +64,39 @@ pub fn parse_syncdb_desc(text: &str) -> Result<PackageEntry, crate::ContribError
         let f = field.clone().unwrap_or_default();
         match list_target {
             Some("depends") => {
-                if !t.is_empty() { p.depends.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.depends.push(t.to_string());
+                }
                 continue;
             }
             Some("optdepends") => {
-                if !t.is_empty() { p.optdepends.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.optdepends.push(t.to_string());
+                }
                 continue;
             }
             Some("provides") => {
-                if !t.is_empty() { p.provides.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.provides.push(t.to_string());
+                }
                 continue;
             }
             Some("conflicts") => {
-                if !t.is_empty() { p.conflicts.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.conflicts.push(t.to_string());
+                }
                 continue;
             }
             Some("replaces") => {
-                if !t.is_empty() { p.replaces.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.replaces.push(t.to_string());
+                }
                 continue;
             }
             Some("licenses") => {
-                if !t.is_empty() { p.licenses.push(t.to_string()); }
+                if !t.is_empty() {
+                    p.licenses.push(t.to_string());
+                }
                 continue;
             }
             _ => {}

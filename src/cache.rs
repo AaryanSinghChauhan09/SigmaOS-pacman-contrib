@@ -34,7 +34,11 @@ pub struct CachePolicy {
 
 impl Default for CachePolicy {
     fn default() -> Self {
-        Self { keep_versions: 3, keep_installed: true, remove_uninstalled: false }
+        Self {
+            keep_versions: 3,
+            keep_installed: true,
+            remove_uninstalled: false,
+        }
     }
 }
 
@@ -97,23 +101,29 @@ pub fn package_age_days(mtime: i64) -> i64 {
 ///
 /// Groups by package name, sorts by mtime desc, keeps N newest +
 /// installed versions, deletes the rest.
-pub fn cleanup_plan(files: &[CacheFile], policy: &CachePolicy, installed: &BTreeMap<String, String>) -> CleanupPlan {
+pub fn cleanup_plan(
+    files: &[CacheFile],
+    policy: &CachePolicy,
+    installed: &BTreeMap<String, String>,
+) -> CleanupPlan {
     let mut by_pkg: BTreeMap<String, Vec<&CacheFile>> = BTreeMap::new();
     for f in files {
-        by_pkg.entry(pkgname_from_filename(&f.name)).or_default().push(f);
+        by_pkg
+            .entry(pkgname_from_filename(&f.name))
+            .or_default()
+            .push(f);
     }
     let mut plan = CleanupPlan::default();
     for (pkg, mut versions) in by_pkg {
         // Newest first.
-        versions.sort_by(|a, b| b.mtime.cmp(&a.mtime));
+        versions.sort_by_key(|v| std::cmp::Reverse(v.mtime));
         let installed_ver = installed.get(&pkg);
         let mut kept = 0usize;
         for v in versions {
             let is_installed = installed_ver
                 .map(|iv| v.name == iv.as_str())
                 .unwrap_or(false);
-            let keep = kept < policy.keep_versions
-                || (policy.keep_installed && is_installed);
+            let keep = kept < policy.keep_versions || (policy.keep_installed && is_installed);
             if keep {
                 plan.keep.push(v.clone());
                 kept += 1;
@@ -128,21 +138,16 @@ pub fn cleanup_plan(files: &[CacheFile], policy: &CachePolicy, installed: &BTree
     plan
 }
 
-fn pkgname_version(filename: &str) -> String {
-    let stem = filename
-        .strip_suffix(".pkg.tar.zst")
-        .or_else(|| filename.strip_suffix(".pkg.tar.xz"))
-        .unwrap_or(filename);
-    pkgname_from_filename(stem)
-}
-
 /// Scan a cache directory for `*.pkg.tar.*` files.
 pub fn scan_cache_dir(dir: &Path) -> Result<Vec<CacheFile>, crate::ContribError> {
     let mut files = Vec::new();
     for e in std::fs::read_dir(dir)? {
         let e = e?;
         let name = e.file_name().to_string_lossy().to_string();
-        if name.ends_with(".pkg.tar.zst") || name.ends_with(".pkg.tar.xz") || name.ends_with(".pkg.tar.gz") {
+        if name.ends_with(".pkg.tar.zst")
+            || name.ends_with(".pkg.tar.xz")
+            || name.ends_with(".pkg.tar.gz")
+        {
             let meta = e.metadata()?;
             let mtime = meta
                 .modified()
@@ -177,8 +182,14 @@ mod tests {
     #[test]
     fn test_pkgname_extract() {
         assert_eq!(pkgname_from_filename("foo-1.0-1-x86_64.pkg.tar.zst"), "foo");
-        assert_eq!(pkgname_from_filename("linux-6.1.0-1-x86_64.pkg.tar.xz"), "linux");
-        assert_eq!(pkgname_from_filename("a-b-c-1.0-1-any.pkg.tar.zst"), "a-b-c");
+        assert_eq!(
+            pkgname_from_filename("linux-6.1.0-1-x86_64.pkg.tar.xz"),
+            "linux"
+        );
+        assert_eq!(
+            pkgname_from_filename("a-b-c-1.0-1-any.pkg.tar.zst"),
+            "a-b-c"
+        );
     }
 
     #[test]
@@ -189,7 +200,11 @@ mod tests {
             f("foo-1.0-1-x86_64.pkg.tar.zst", 1000),
             f("foo-0.9-1-x86_64.pkg.tar.zst", 500),
         ];
-        let policy = CachePolicy { keep_versions: 2, keep_installed: false, remove_uninstalled: false };
+        let policy = CachePolicy {
+            keep_versions: 2,
+            keep_installed: false,
+            remove_uninstalled: false,
+        };
         let plan = cleanup_plan(&files, &policy, &BTreeMap::new());
         assert_eq!(plan.keep.len(), 2);
         assert_eq!(plan.delete.len(), 2);
@@ -205,8 +220,15 @@ mod tests {
             f("foo-1.0-1-x86_64.pkg.tar.zst", 1000),
         ];
         let mut installed = BTreeMap::new();
-        installed.insert("foo".to_string(), "foo-1.0-1-x86_64.pkg.tar.zst".to_string());
-        let policy = CachePolicy { keep_versions: 0, keep_installed: true, remove_uninstalled: false };
+        installed.insert(
+            "foo".to_string(),
+            "foo-1.0-1-x86_64.pkg.tar.zst".to_string(),
+        );
+        let policy = CachePolicy {
+            keep_versions: 0,
+            keep_installed: true,
+            remove_uninstalled: false,
+        };
         let plan = cleanup_plan(&files, &policy, &installed);
         // 1.0 is installed → kept despite keep_versions=0.
         assert_eq!(plan.keep.len(), 1);

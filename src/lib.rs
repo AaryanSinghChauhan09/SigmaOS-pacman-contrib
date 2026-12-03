@@ -12,13 +12,15 @@
 #![warn(missing_docs)]
 
 pub mod cache;
+pub mod checkpkg;
 pub mod error;
 pub mod pkgdb;
 pub mod search;
 pub mod tree;
 
-pub use cache::{CacheFile, CachePolicy, cleanup_plan, package_age_days};
+pub use cache::{cleanup_plan, package_age_days, CacheFile, CachePolicy};
+pub use checkpkg::{check_package, summarize, Finding, PkgFile, PkgMeta, Severity};
 pub use error::ContribError;
-pub use pkgdb::{PackageEntry, RepoDb, parse_pkginfo, parse_syncdb_desc};
+pub use pkgdb::{parse_pkginfo, parse_syncdb_desc, PackageEntry, RepoDb};
 pub use search::{search_packages, SearchField};
 pub use tree::{dep_tree, render_tree, reverse_deps, tree_packages};

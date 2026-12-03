@@ -4,7 +4,7 @@
 //! This port builds the tree structure: node = package, children =
 //! resolved dependencies, with cycle detection and provides handling.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use crate::pkgdb::{PackageEntry, RepoDb};
 
@@ -44,7 +44,11 @@ pub fn parse_dep(spec: &str) -> DepSpec {
             };
         }
     }
-    DepSpec { name: spec.to_string(), op: None, version: None }
+    DepSpec {
+        name: spec.to_string(),
+        op: None,
+        version: None,
+    }
 }
 
 /// Resolve a dep spec to a package in the db.

@@ -1,13 +1,14 @@
 //! Integration tests for sigmaos-pacman-contrib.
 
-use std::collections::BTreeMap;
 use pacman_contrib::*;
+use std::collections::BTreeMap;
 
 fn sample_db() -> RepoDb {
     let mut db = RepoDb::default();
     let mut add = |name: &str, version: &str, deps: &[&str], desc: &str| {
         db.add(PackageEntry {
-            name: name.into(), version: version.into(),
+            name: name.into(),
+            version: version.into(),
             description: desc.into(),
             depends: deps.iter().map(|s| s.to_string()).collect(),
             ..Default::default()
@@ -43,10 +44,24 @@ fn test_reverse_deps() {
 #[test]
 fn test_paccache() {
     let files = vec![
-        CacheFile { path: "/c/foo-2.pkg.tar.zst".into(), name: "foo-2.0-1-x86_64.pkg.tar.zst".into(), mtime: 200, size: 100 },
-        CacheFile { path: "/c/foo-1.pkg.tar.zst".into(), name: "foo-1.0-1-x86_64.pkg.tar.zst".into(), mtime: 100, size: 100 },
+        CacheFile {
+            path: "/c/foo-2.pkg.tar.zst".into(),
+            name: "foo-2.0-1-x86_64.pkg.tar.zst".into(),
+            mtime: 200,
+            size: 100,
+        },
+        CacheFile {
+            path: "/c/foo-1.pkg.tar.zst".into(),
+            name: "foo-1.0-1-x86_64.pkg.tar.zst".into(),
+            mtime: 100,
+            size: 100,
+        },
     ];
-    let policy = CachePolicy { keep_versions: 1, keep_installed: false, remove_uninstalled: false };
+    let policy = CachePolicy {
+        keep_versions: 1,
+        keep_installed: false,
+        remove_uninstalled: false,
+    };
     let plan = cleanup_plan(&files, &policy, &BTreeMap::new());
     assert_eq!(plan.keep.len(), 1);
     assert_eq!(plan.delete.len(), 1);

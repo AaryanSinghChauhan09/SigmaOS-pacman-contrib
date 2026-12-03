@@ -50,14 +50,21 @@ pub fn search_packages(db: &RepoDb, query: &str) -> Vec<SearchHit> {
             });
         }
     }
-    hits.sort_by(|a, b| b.score.cmp(&a.score).then(a.package.name.cmp(&b.package.name)));
+    hits.sort_by(|a, b| {
+        b.score
+            .cmp(&a.score)
+            .then(a.package.name.cmp(&b.package.name))
+    });
     hits
 }
 
 /// Format a search hit like pacsearch output:
 /// `extra/foo 1.0-1 (desc)`.
 pub fn format_hit(hit: &SearchHit, repo: &str) -> String {
-    format!("{}/{} {} ({})", repo, hit.package.name, hit.package.version, hit.package.description)
+    format!(
+        "{}/{} {} ({})",
+        repo, hit.package.name, hit.package.version, hit.package.description
+    )
 }
 
 #[cfg(test)]
