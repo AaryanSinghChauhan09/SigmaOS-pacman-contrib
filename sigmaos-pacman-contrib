@@ -16,6 +16,12 @@
 # Exit statuses: 0 success, 1 failure, 2 usage error.
 set -euo pipefail
 
+# Prefer the Rust implementation (same command surface plus the
+# sigmaos-pacman-backed localdb queries) when it is installed.
+if command -v SigmaOS-pacman-contrib >/dev/null 2>&1; then
+    exec SigmaOS-pacman-contrib "$@"
+fi
+
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -60,6 +66,9 @@ installed_names() {
 }
 
 cmd_verify() {
+    if command -v sigmaos-pacman >/dev/null 2>&1; then
+        exec sigmaos-pacman verify "$@"
+    fi
     require_db
     info "Verifying installed packages..."
     local issues=0 pkg files
@@ -80,6 +89,9 @@ cmd_verify() {
 }
 
 cmd_orphans() {
+    if command -v sigmaos-pacman >/dev/null 2>&1; then
+        exec sigmaos-pacman orphans "$@"
+    fi
     require_db
     info "Finding orphaned packages (nothing depends on them)..."
     # A package is orphaned when no other installed package lists it as
@@ -104,6 +116,14 @@ cmd_orphans() {
 }
 
 cmd_missingdeps() {
+    # pacman -T over all installed packages.
+    if command -v sigmaos-pacman >/dev/null 2>&1; then
+        local names
+        names=$(sigmaos-pacman list | awk '{print $1}')
+        [[ -z "$names" ]] && { success "no packages installed"; exit 0; }
+        # shellcheck disable=SC2086
+        exec sigmaos-pacman check $names
+    fi
     require_db
     info "Checking for missing dependencies..."
     local found=0

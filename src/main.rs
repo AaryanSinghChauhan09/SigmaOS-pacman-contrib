@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp|siglevel> [args]");
+    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp|siglevel|verify|orphans|missingdeps> [args]");
     std::process::exit(2);
 }
 
@@ -256,6 +256,63 @@ fn run(cmd: &str, rest: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
+        // Localdb-backed queries delegate to the native sigmaos-pacman
+        // engine (pacman -Qk / -Qtd / -T equivalents).
+        "verify" | "orphans" => {
+            let sub = if cmd == "verify" { "verify" } else { "orphans" };
+            run_pacman(&[sub])
+        }
+        "missingdeps" => {
+            // pacman -T over every installed package.
+            let names = pacman_output(&["list"])?;
+            let specs: Vec<&str> = names
+                .lines()
+                .filter_map(|l| l.split_whitespace().next())
+                .collect();
+            if specs.is_empty() {
+                println!("no packages installed");
+                return Ok(());
+            }
+            let mut argv = vec!["check"];
+            argv.extend(specs);
+            run_pacman(&argv)
+        }
         _ => usage(),
     }
+}
+
+/// Locate the sigmaos-pacman binary (SIGMAOS_PACMAN or PATH).
+fn pacman_bin() -> Result<PathBuf, String> {
+    if let Some(p) = std::env::var_os("SIGMAOS_PACMAN") {
+        return Ok(PathBuf::from(p));
+    }
+    Ok(PathBuf::from("sigmaos-pacman"))
+}
+
+/// Run `sigmaos-pacman <args>` inheriting stdio; error on failure.
+fn run_pacman(args: &[&str]) -> Result<(), String> {
+    let status = std::process::Command::new(pacman_bin()?)
+        .args(args)
+        .status()
+        .map_err(|e| format!("cannot run sigmaos-pacman: {e}"))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(format!("sigmaos-pacman {} exited with {status}", args[0]))
+    }
+}
+
+/// Run `sigmaos-pacman <args>` capturing stdout as a String.
+fn pacman_output(args: &[&str]) -> Result<String, String> {
+    let out = std::process::Command::new(pacman_bin()?)
+        .args(args)
+        .output()
+        .map_err(|e| format!("cannot run sigmaos-pacman: {e}"))?;
+    if !out.status.success() {
+        return Err(format!(
+            "sigmaos-pacman {} exited with {}",
+            args[0], out.status
+        ));
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).to_string())
 }
