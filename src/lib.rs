@@ -13,6 +13,7 @@
 
 pub mod cache;
 pub mod checkpkg;
+pub mod checkupdates;
 pub mod error;
 pub mod pacdiff;
 pub mod pkgdb;
@@ -22,6 +23,7 @@ pub mod updpkgsums;
 
 pub use cache::{cleanup_plan, package_age_days, CacheFile, CachePolicy};
 pub use checkpkg::{check_package, summarize, Finding, PkgFile, PkgMeta, Severity};
+pub use checkupdates::{check_updates, render_updates, vercmp, PendingUpdate};
 pub use error::ContribError;
 pub use pacdiff::{
     classify, diff_lines, find_pac_files, merge_action, summarize as pacdiff_summary, DiffOp,
