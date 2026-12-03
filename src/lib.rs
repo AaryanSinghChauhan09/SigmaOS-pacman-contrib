@@ -15,6 +15,7 @@ pub mod cache;
 pub mod checkpkg;
 pub mod checkupdates;
 pub mod error;
+pub mod expac;
 pub mod pacdiff;
 pub mod pkgdb;
 pub mod search;
@@ -25,6 +26,7 @@ pub use cache::{cleanup_plan, package_age_days, CacheFile, CachePolicy};
 pub use checkpkg::{check_package, summarize, Finding, PkgFile, PkgMeta, Severity};
 pub use checkupdates::{check_updates, render_updates, vercmp, PendingUpdate};
 pub use error::ContribError;
+pub use expac::{expand, field_value, matches_pattern, query as expac_query, run as expac_run};
 pub use pacdiff::{
     classify, diff_lines, find_pac_files, merge_action, summarize as pacdiff_summary, DiffOp,
     MergeAction, PacFile, PacSuffix, PacSummary,
