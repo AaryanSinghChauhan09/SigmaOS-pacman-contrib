@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp|siglevel|verify|orphans|missingdeps> [args]");
+    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp|siglevel|verify|orphans|missingdeps|mirrorlist> [args]");
     std::process::exit(2);
 }
 
@@ -123,6 +123,21 @@ fn run(cmd: &str, rest: &[String]) -> Result<(), String> {
             let ranked = pc::rank_by_probing(&mirrors);
             print!("{}", pc::render_ranked(&ranked));
             Ok(())
+        }
+        "mirrorlist" => {
+            // pacman-mirrorlist: fetch a generated mirrorlist.
+            match pc::mirrorlist::parse_args(rest) {
+                Ok(opts) => {
+                    let text = pc::mirrorlist::fetch(&opts).map_err(|e| e.to_string())?;
+                    print!("{text}");
+                    Ok(())
+                }
+                Err(e) if e == "help" => {
+                    eprintln!("usage: sigmaos-pacman-contrib mirrorlist [--country CC] [--protocol http|https] [--ipv4|--ipv6]");
+                    std::process::exit(0);
+                }
+                Err(e) => Err(e),
+            }
         }
         "updpkgsums" => {
             if rest.is_empty() {

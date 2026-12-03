@@ -16,6 +16,7 @@ pub mod checkpkg;
 pub mod checkupdates;
 pub mod error;
 pub mod expac;
+pub mod mirrorlist;
 pub mod namcap;
 pub mod pacdiff;
 pub mod pkgdb;
