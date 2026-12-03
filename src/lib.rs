@@ -16,6 +16,7 @@ pub mod checkpkg;
 pub mod checkupdates;
 pub mod error;
 pub mod expac;
+pub mod namcap;
 pub mod pacdiff;
 pub mod pkgdb;
 pub mod search;
@@ -27,6 +28,10 @@ pub use checkpkg::{check_package, summarize, Finding, PkgFile, PkgMeta, Severity
 pub use checkupdates::{check_updates, render_updates, vercmp, PendingUpdate};
 pub use error::ContribError;
 pub use expac::{expand, field_value, matches_pattern, query as expac_query, run as expac_run};
+pub use namcap::{
+    check_package as namcap_check, summarize as namcap_summarize, valid_dep, valid_pkgname,
+    valid_pkgver, Finding as NamcapFinding, PackageFiles, Severity as NamcapSeverity,
+};
 pub use pacdiff::{
     classify, diff_lines, find_pac_files, merge_action, summarize as pacdiff_summary, DiffOp,
     MergeAction, PacFile, PacSuffix, PacSummary,
