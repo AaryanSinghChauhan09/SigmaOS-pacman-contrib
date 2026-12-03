@@ -36,7 +36,9 @@ pub use pacdiff::{
     classify, diff_lines, find_pac_files, merge_action, summarize as pacdiff_summary, DiffOp,
     MergeAction, PacFile, PacSuffix, PacSummary,
 };
-pub use pkgdb::{parse_pkginfo, parse_syncdb_desc, PackageEntry, RepoDb};
-pub use search::{search_packages, SearchField};
+pub use pkgdb::{
+    load_db_dir, load_localdb, parse_pkginfo, parse_syncdb_desc, PackageEntry, RepoDb,
+};
+pub use search::{format_hit, search_packages, SearchField};
 pub use tree::{dep_tree, render_tree, reverse_deps, tree_packages};
 pub use updpkgsums::{digest_all, digest_file, to_sums_file, to_sums_line, FileDigest};

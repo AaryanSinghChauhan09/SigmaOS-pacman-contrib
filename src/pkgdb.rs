@@ -1,5 +1,7 @@
 //! Package database model — pacman desc/syncdb parsing.
 
+use std::collections::BTreeMap;
+
 /// A package entry from a pacman db desc file.
 #[derive(Debug, Clone, Default)]
 pub struct PackageEntry {
@@ -178,6 +180,51 @@ impl RepoDb {
     }
 }
 
+/// Load a directory of pacman `desc` files into a [`RepoDb`].
+///
+/// Every regular file directly inside `dir` is parsed with
+/// [`parse_syncdb_desc`]; files that fail to parse are skipped. This
+/// covers both localdb layouts (`local/<pkg>/desc`) — pass the per-package
+/// dir's parent won't work — and flat syncdb extracts where each file is
+/// one package entry. For nested localdb layouts use [`load_localdb`].
+pub fn load_db_dir(dir: &std::path::Path) -> std::io::Result<RepoDb> {
+    let mut db = RepoDb::default();
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if !entry.file_type()?.is_file() {
+            continue;
+        }
+        if let Ok(text) = std::fs::read_to_string(&path) {
+            if let Ok(p) = parse_syncdb_desc(&text) {
+                if !p.name.is_empty() {
+                    db.add(p);
+                }
+            }
+        }
+    }
+    Ok(db)
+}
+
+/// Load a pacman localdb (`local/<pkgname>/desc` layout).
+pub fn load_localdb(dir: &std::path::Path) -> std::io::Result<BTreeMap<String, PackageEntry>> {
+    let mut out = BTreeMap::new();
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let desc = entry.path().join("desc");
+        if desc.is_file() {
+            if let Ok(text) = std::fs::read_to_string(&desc) {
+                if let Ok(p) = parse_syncdb_desc(&text) {
+                    if !p.name.is_empty() {
+                        out.insert(p.name.clone(), p);
+                    }
+                }
+            }
+        }
+    }
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -190,6 +237,25 @@ mod tests {
         assert_eq!(p.version, "1.0-1");
         assert_eq!(p.depends, vec!["bar", "baz"]);
         assert_eq!(p.description, "A foo package");
+    }
+
+    #[test]
+    fn test_load_db_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("foo"), "%NAME%\nfoo\n%VERSION%\n1.0-1\n").unwrap();
+        std::fs::write(dir.path().join("bad"), "not a desc").unwrap();
+        let db = load_db_dir(dir.path()).unwrap();
+        assert!(db.get("foo").is_some());
+    }
+
+    #[test]
+    fn test_load_localdb() {
+        let dir = tempfile::tempdir().unwrap();
+        let pkg = dir.path().join("foo");
+        std::fs::create_dir_all(&pkg).unwrap();
+        std::fs::write(pkg.join("desc"), "%NAME%\nfoo\n%VERSION%\n1.0-1\n").unwrap();
+        let db = load_localdb(dir.path()).unwrap();
+        assert_eq!(db.get("foo").unwrap().version, "1.0-1");
     }
 
     #[test]
