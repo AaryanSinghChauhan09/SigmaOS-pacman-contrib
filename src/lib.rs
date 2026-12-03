@@ -19,6 +19,7 @@ pub mod expac;
 pub mod namcap;
 pub mod pacdiff;
 pub mod pkgdb;
+pub mod rankmirrors;
 pub mod search;
 pub mod tree;
 pub mod updpkgsums;
@@ -38,6 +39,9 @@ pub use pacdiff::{
 };
 pub use pkgdb::{
     load_db_dir, load_localdb, parse_pkginfo, parse_syncdb_desc, PackageEntry, RepoDb,
+};
+pub use rankmirrors::{
+    parse_mirrorlist, rank, rank_by_probing, render_ranked, Mirror, RankedMirror,
 };
 pub use search::{format_hit, search_packages, SearchField};
 pub use tree::{dep_tree, render_tree, reverse_deps, tree_packages};

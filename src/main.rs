@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|updpkgsums|cache|namcap|checkpkg> [args]");
+    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg> [args]");
     std::process::exit(2);
 }
 
@@ -112,6 +112,16 @@ fn run(cmd: &str, rest: &[String]) -> Result<(), String> {
                 "pacnew={} pacsave={} pacorig={}",
                 s.pacnew, s.pacsave, s.pacorig
             );
+            Ok(())
+        }
+        "rankmirrors" => {
+            if !need(rest, 1) {
+                usage();
+            }
+            let text = std::fs::read_to_string(&rest[0]).map_err(|e| e.to_string())?;
+            let mirrors = pc::parse_mirrorlist(&text);
+            let ranked = pc::rank_by_probing(&mirrors);
+            print!("{}", pc::render_ranked(&ranked));
             Ok(())
         }
         "updpkgsums" => {
