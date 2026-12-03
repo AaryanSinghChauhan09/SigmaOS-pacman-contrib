@@ -21,6 +21,7 @@ pub mod pacdiff;
 pub mod pkgdb;
 pub mod rankmirrors;
 pub mod search;
+pub mod siglevel;
 pub mod tree;
 pub mod updpkgsums;
 
@@ -44,5 +45,9 @@ pub use rankmirrors::{
     parse_mirrorlist, rank, rank_by_probing, render_ranked, Mirror, RankedMirror,
 };
 pub use search::{format_hit, search_packages, SearchField};
+pub use siglevel::{
+    parse_siglevel, render_siglevels, resolve_siglevels, siglevel_from_conf, SigLevel,
+    SigLevelError, SigLevels,
+};
 pub use tree::{dep_tree, render_tree, reverse_deps, tree_packages};
 pub use updpkgsums::{digest_all, digest_file, to_sums_file, to_sums_line, FileDigest};

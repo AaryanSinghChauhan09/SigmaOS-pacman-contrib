@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp> [args]");
+    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp|siglevel> [args]");
     std::process::exit(2);
 }
 
@@ -230,6 +230,17 @@ fn run(cmd: &str, rest: &[String]) -> Result<(), String> {
                 println!("{:?} {}: {}", f.severity, f.check, f.message);
             }
             println!("{} findings", findings.len());
+            Ok(())
+        }
+        "siglevel" => {
+            // siglevel [pacman.conf] — print effective signature levels.
+            let conf_path = rest
+                .first()
+                .cloned()
+                .unwrap_or_else(|| "/etc/pacman.conf".to_string());
+            let text = std::fs::read_to_string(&conf_path).map_err(|e| e.to_string())?;
+            let levels = pc::resolve_siglevels(&text).map_err(|e| e.to_string())?;
+            println!("{}", pc::render_siglevels(&levels));
             Ok(())
         }
         "vercmp" => {
