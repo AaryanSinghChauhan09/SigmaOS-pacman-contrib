@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg> [args]");
+    eprintln!("usage: sigmaos-pacman-contrib <search|expac|tree|checkupdates|pacdiff|rankmirrors|updpkgsums|cache|namcap|checkpkg|vercmp> [args]");
     std::process::exit(2);
 }
 
@@ -230,6 +230,19 @@ fn run(cmd: &str, rest: &[String]) -> Result<(), String> {
                 println!("{:?} {}: {}", f.severity, f.check, f.message);
             }
             println!("{} findings", findings.len());
+            Ok(())
+        }
+        "vercmp" => {
+            if !need(rest, 2) {
+                usage();
+            }
+            // pacman-contrib vercmp: compare two version strings.
+            use std::cmp::Ordering::*;
+            match pc::vercmp(&rest[0], &rest[1]) {
+                Less => println!("{} < {}", rest[0], rest[1]),
+                Equal => println!("{} = {}", rest[0], rest[1]),
+                Greater => println!("{} > {}", rest[0], rest[1]),
+            }
             Ok(())
         }
         _ => usage(),
