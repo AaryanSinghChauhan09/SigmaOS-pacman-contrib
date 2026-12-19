@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pacman-contrib-maintenance
-description: Maintain SigmaOS-pacman-contrib (sigmaos): pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib.
+description: "Maintain SigmaOS-pacman-contrib (sigmaos): pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib."
 ---
 
 # SigmaOS-pacman-contrib Maintenance & Parity Skill
