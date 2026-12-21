@@ -4,7 +4,7 @@ pacman-contrib utilities for SigmaOS. Provides additional utilities that extend 
 
 ## Component contract
 
-- **Provides:** package_manager
+- **Provides:** `package_manager`
 - **Depends on:** sigmaos-pacman
 - **Maturity:** Stable
 
