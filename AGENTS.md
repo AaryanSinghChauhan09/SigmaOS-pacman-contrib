@@ -12,6 +12,11 @@ Automated agents working on this component must:
 ```sh
 bash -n SigmaOS-pacman-contrib
 ./SigmaOS-pacman-contrib --help
+# Rust crate (src/ + Cargo.toml) — real implementation alongside the shell tool
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
