@@ -4,7 +4,7 @@ pacman-contrib utilities for SigmaOS. Provides additional utilities that extend 
 
 ## Overview
 
-`SigmaOS-pacman-contrib` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-pacman-contrib` — pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
