@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pacman-contrib
 - **Description:** pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib.
-- **Implementation:** Rust crate — 16 source file(s), ~3413 LOC + shell tool(s): `sigmaos-pacman-contrib`
+- **Implementation:** Rust — 17 source file(s), ~3489 LOC + 1 shell script(s), ~77 LOC + shell tool(s): `sigmaos-pacman-contrib`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: add cargo gate for Rust crate alongside shell tool (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status from STATUS.md + README touch-ups (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
