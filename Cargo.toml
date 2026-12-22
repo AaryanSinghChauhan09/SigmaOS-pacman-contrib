@@ -3,7 +3,7 @@ name = "SigmaOS-pacman-contrib"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS pacman-contrib component"
+description = "pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib."
 
 [lib]
 name = "pacman_contrib"
