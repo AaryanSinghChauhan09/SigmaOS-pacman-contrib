@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pacman-contrib
 - **Description:** pacman-contrib utilities for SigmaOS. Provides additional utilities that extend pacman's functionality. Inspired by Arch Linux pacman-contrib.
-- **Implementation:** Rust — 17 source file(s), ~3489 LOC + 1 shell script(s), ~77 LOC + shell tool(s): `sigmaos-pacman-contrib`
+- **Implementation:** Rust — 17 source file(s), ~3489 LOC + 1 shell script(s), ~78 LOC + shell tool(s): `sigmaos-pacman-contrib`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
