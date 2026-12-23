@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-pacman-contrib` code, tests, manifest
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "package_manager" |
-| **Depends on** | "sigmaos-pacman" |
+| **Depends on** | "SigmaOS-pacman" |
 
 ## 2. Current Status
 
